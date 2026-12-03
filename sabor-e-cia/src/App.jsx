@@ -1,14 +1,11 @@
 import { AppRoutes } from './routes/appRoutes';
-import { AuthProvider } from './context/AuthContext';
 import { CarrinhoProvider } from './context/CarrinhoProvider';
 
 function App() {
   return (
-    <AuthProvider>
-      <CarrinhoProvider>
-        <AppRoutes />
-      </CarrinhoProvider>
-    </AuthProvider>
+    <CarrinhoProvider>
+      <AppRoutes />
+    </CarrinhoProvider>
   )
 }
 export default App

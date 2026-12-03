@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { categorias, produtos } from '../data/produtos'
+import { useCallback, useEffect, useState } from 'react'
+import { categorias, listarProdutos } from '../services/produtoService'
 import { CardProduto } from './CardProduto'
 import { useCarrinho } from '../context/useCarrinho'
 import styles from '../styles/components/Cardapio.module.css'
@@ -7,6 +7,26 @@ import styles from '../styles/components/Cardapio.module.css'
 function Cardapio() {
     const { adicionar } = useCarrinho()
     const [categoriaAtiva, setCategoriaAtiva] = useState('todos')
+    const [produtos, setProdutos] = useState([])
+    const [carregando, setCarregando] = useState(true)
+    const [erro, setErro] = useState('')
+
+    const carregarProdutos = useCallback(async () => {
+        setCarregando(true)
+        setErro('')
+        try {
+            const dados = await listarProdutos()
+            setProdutos(dados)
+        } catch (error) {
+            setErro(error.message || 'Não foi possível carregar o cardápio.')
+        } finally {
+            setCarregando(false)
+        }
+    }, [])
+
+    useEffect(() => {
+        carregarProdutos()
+    }, [carregarProdutos])
 
     const produtosFiltrados = categoriaAtiva === 'todos'
         ? produtos
@@ -37,14 +57,25 @@ function Cardapio() {
                 </ul>
             </nav>
 
-            <div className={styles.grade}>
-                {produtosFiltrados.map((produto) => (
-                    <CardProduto key={produto.id} produto={produto} onAdicionar={adicionar} />
-                ))}
-            </div>
+            {carregando && <p className={styles.texto} role='status'>Carregando cardápio...</p>}
+            {!carregando && erro && (
+                <div role='alert'>
+                    <p className={styles.texto}>{erro}</p>
+                    <button type='button' onClick={carregarProdutos}>Tentar novamente</button>
+                </div>
+            )}
 
-            {produtosFiltrados.length === 0 && (
-                <p className={styles.texto}>Nenhum item nesta categoria por enquanto.</p>
+            {!carregando && !erro && (
+                <>
+                    <div className={styles.grade}>
+                        {produtosFiltrados.map((produto) => (
+                            <CardProduto key={produto.id} produto={produto} onAdicionar={adicionar} />
+                        ))}
+                    </div>
+                    {produtosFiltrados.length === 0 && (
+                        <p className={styles.texto}>Nenhum item nesta categoria por enquanto.</p>
+                    )}
+                </>
             )}
         </section>
     )

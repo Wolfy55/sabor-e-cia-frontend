@@ -1,0 +1,108 @@
+.pagina{
+    width: 100%;
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: var(--space-10) var(--space-5) var(--space-16);
+}
+
+.cabecalho{
+    margin-bottom: var(--space-10);
+}
+
+.titulo{
+    margin: 0 0 var(--space-3);
+    font-size: var(--text-2xl);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-tight);
+    color: var(--text-heading);
+}
+
+.subtitulo{
+    margin: 0 0 var(--space-2);
+    font-size: var(--text-xl);
+    font-weight: var(--weight-semibold);
+    color: var(--text-heading);
+}
+
+.texto{
+    margin: 0 0 var(--space-6);
+    max-width: 40rem;
+    font-size: var(--text-md);
+    line-height: var(--leading-relaxed);
+    color: var(--text-muted);
+}
+
+.grade{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-3);
+}
+
+.midia{
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--surface-card);
+    aspect-ratio: 1 / 1;
+}
+
+.midia img,
+.midia video{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.midiaVideo{
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 9;
+}
+
+.vazia{
+    width: 100%;
+    height: 100%;
+    padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    text-align: center;
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+}
+
+.play{
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.play::after{
+    content: "";
+    margin-left: 4px;
+    border-left: 16px solid var(--on-primary);
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+}
+
+.chamada{
+    margin-top: var(--space-10);
+}
+
+@media (min-width: 768px){
+    .pagina{ padding: var(--space-16) var(--space-10) var(--space-20); }
+    .grade{
+        grid-template-columns: repeat(4, 1fr);
+        gap: var(--space-4);
+    }
+    .midiaVideo{
+        grid-column: span 2;
+        grid-row: span 2;
+        aspect-ratio: auto;
+    }
+}

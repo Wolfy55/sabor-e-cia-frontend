@@ -1,0 +1,15 @@
+// TODO: colocar os arquivos em public/ambiente/ e trocar null pelo caminho, ex.: '/ambiente/salao.jpg'
+const video = {
+    src: null,       // ex.: '/ambiente/ambiente.mp4' (prefira vídeo curto e leve, até uns 20 MB)
+    poster: null,    // ex.: '/ambiente/ambiente-capa.jpg'
+    legenda: 'Vídeo do ambiente',
+}
+
+const fotos = [
+    { id: 'salao', src: null, alt: 'Salão da cafeteria', legenda: 'Foto do salão' },
+    { id: 'vitrine', src: null, alt: 'Vitrine com bolos e tortas', legenda: 'Foto da vitrine' },
+    { id: 'mesas', src: null, alt: 'Mesas da cafeteria', legenda: 'Foto das mesas' },
+    { id: 'cafes', src: null, alt: 'Cafés servidos na mesa', legenda: 'Foto dos cafés' },
+]
+
+export { video, fotos }

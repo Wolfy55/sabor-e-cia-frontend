@@ -1,0 +1,42 @@
+.rodape{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+    text-align: center;
+    padding: var(--space-8) var(--space-4);
+    background: var(--surface-sunken);
+    border-top: 1px solid var(--border-subtle);
+}
+
+.marca{
+    font-family: var(--font-display);
+    font-weight: var(--weight-bold);
+    color: var(--on-surface);
+}
+
+.nav{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-4);
+}
+
+.link{
+    color: var(--on-surface-muted);
+    font-size: var(--text-sm);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.link:hover{
+    color: var(--on-surface);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.texto{
+    margin: 0;
+    color: var(--on-surface-muted);
+    font-size: var(--text-xs);
+}

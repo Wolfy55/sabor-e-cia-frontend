@@ -1,5 +1,6 @@
-import { Outlet } from "react-router-dom";
+import { Outlet, ScrollRestoration } from "react-router-dom";
 import { Header } from "./Header";
+import { Rodape } from "./Rodape";
 import styles from '../styles/components/PublicLayout.module.css'
 function PublicLayout() {
   return (
@@ -8,9 +9,11 @@ function PublicLayout() {
         Pular para o conteúdo
       </a>
       <Header />
-      <main id="conteudo-principal" className={styles.content}>
+      <main id="conteudo-principal" tabIndex={-1} className={styles.content}>
         <Outlet />
       </main>
+      <Rodape />
+      <ScrollRestoration />
     </div>
   );
 }

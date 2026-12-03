@@ -1,0 +1,91 @@
+.vazio{
+    margin: 0;
+    padding: var(--space-4) 0;
+    text-align: center;
+    color: var(--on-surface-muted);
+}
+
+.lista{
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.item{
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+    padding: var(--space-3) 0;
+    border-bottom: 1px dotted var(--border-default);
+}
+
+.nome{
+    font-weight: var(--weight-semibold);
+    color: var(--text-heading);
+}
+
+.preco{
+    font-weight: var(--weight-semibold);
+    text-align: right;
+}
+
+.quantidade{
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.passo{
+    appearance: none;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--outline);
+    background: transparent;
+    color: var(--on-surface);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.passo:hover{
+    background: var(--border-subtle);
+}
+
+.remover{
+    appearance: none;
+    background: none;
+    border: 0;
+    padding: 0;
+    justify-self: end;
+    font: inherit;
+    font-size: var(--text-sm);
+    color: var(--on-surface-muted);
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.totais{
+    display: grid;
+    gap: var(--space-1);
+}
+
+.linha{
+    display: flex;
+    justify-content: space-between;
+    color: var(--on-surface-muted);
+}
+
+.linhaFinal{
+    color: var(--text-heading);
+    font-size: var(--text-md);
+    font-weight: var(--weight-semibold);
+    margin-top: var(--space-1);
+}
+
+.acoes{
+    display: grid;
+    gap: var(--space-3);
+}

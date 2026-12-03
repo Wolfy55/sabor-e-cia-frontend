@@ -1,67 +1,99 @@
-
-import { Link } from "react-router-dom";
-import { MapPin, Clock, Phone } from "lucide-react";
+import buttonStyles from "../styles/components/Button.module.css";
+import { contato } from "../data/contato";
 import styles from "../styles/components/Contato.module.css";
 
 function Contato() {
-    return (
-        <section
-            id="contato"
-            className={styles.section}
-            aria-labelledby="contato-titulo"
-        >
-            <div className={styles.heading}>
-                <p className={styles.eyebrow}>FALE CONOSCO</p>
+  const linkMapa = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contato.mapaBusca)}`;
 
-                <h2 id="contato-titulo">
-                    Venha conhecer o Sabor e Cia.
-                </h2>
+  return (
+    <section
+      className={styles.contato}
+      id="contato"
+      aria-labelledby="contato-titulo"
+    >
+      <div className={styles.interno}>
+        <h2 id="contato-titulo" className={styles.titulo}>
+          Venha nos visitar
+        </h2>
 
-                <p>
-                    Quer conhecer nossa cafeteria e panificação?
-                    Em breve, você encontrará aqui todas as informações
-                    para nos visitar.
-                </p>
+        <p className={styles.texto}>
+          Estamos em Pouso Alegre. Passe por aqui ou fale com a gente.
+        </p>
+
+        <div className={styles.grade}>
+          <div>
+            <dl className={styles.dados}>
+              <div className={styles.item}>
+                <dt>Endereço</dt>
+                <dd>{contato.endereco}</dd>
+              </div>
+
+              <div className={styles.item}>
+                <dt>Horário de funcionamento</dt>
+                <dd>
+                  {contato.horarios.map((linha) => (
+                    <span key={linha} className={styles.linha}>
+                      {linha}
+                    </span>
+                  ))}
+                </dd>
+              </div>
+
+              <div className={styles.item}>
+                <dt>Telefone e WhatsApp</dt>
+                <dd>
+                  <a href={`tel:${contato.telefoneLink}`}>{contato.telefone}</a>
+                </dd>
+              </div>
+
+              <div className={styles.item}>
+                <dt>Redes sociais</dt>
+                <dd>
+                  <a
+                    href={contato.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Instagram
+                  </a>
+                </dd>
+              </div>
+            </dl>
+
+            <div className={styles.acoes}>
+              <a
+                className={`${buttonStyles.button} ${buttonStyles.primary} ${buttonStyles.lg}`}
+                href={`https://wa.me/${contato.whatsapp}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Chamar no WhatsApp
+              </a>
+
+              <a
+                className={`${buttonStyles.button} ${buttonStyles.ghost} ${buttonStyles.lg}`}
+                href={linkMapa}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Ver no mapa
+              </a>
             </div>
+          </div>
 
-            <div className={styles.details}>
-                <article className={styles.item}>
-                    <MapPin aria-hidden="true" size={24} />
-
-                    <h3>Endereço</h3>
-
-                    <p>
-                        <span>Rua Bom Jesus, 439 - Centro - Pouso Alegre.</span>
-                    </p>
-                </article>
-
-                <article className={styles.item}>
-                    <Clock aria-hidden="true" size={24} />
-
-                    <h3>Horários</h3>
-
-                    <p>
-                        <span>Sábado:</span><p>07:00 - 13:00</p>
-                        <span>Segunda a Sexta:</span><p>07:00 - 19:00</p>
-                    </p>
-                </article>
-
-                <article className={styles.item}>
-                    <Phone aria-hidden="true" size={24} />
-
-                    <h3>Telefone</h3>
-
-                    <p>
-                        (55) 3599912-0407
-                    </p>
-                </article>
-            </div>
-
-            <Link to="/cardapio" className={styles.link}>
-                Confira nosso cardápio
-            </Link>
-        </section>
-    );
+          <div className={styles.mapa}>
+            <iframe
+              src={contato.mapaEmbedUrl}
+              title="Mapa da localização da Sabor e Cia Café"
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }
 
 export { Contato };
