@@ -15,11 +15,24 @@ function obterFotoPadraoProduto(nome) {
     return null
 }
 
+async function buscarComTimeout(url) {
+    const controller = new AbortController()
+    const timeout = window.setTimeout(() => controller.abort(), 10000)
+    try {
+        return await fetch(url, { signal: controller.signal })
+    } finally {
+        window.clearTimeout(timeout)
+    }
+}
+
 async function listarProdutos() {
     let resposta
     try {
-        resposta = await fetch(`${API_URL}/products/?available=true`)
-    } catch {
+        resposta = await buscarComTimeout(`${API_URL}/products/?available=true`)
+    } catch (erro) {
+        if (erro.name === 'AbortError') {
+            throw new Error('A API demorou para responder. Confira se o backend está rodando e tente novamente.')
+        }
         throw new Error('Não foi possível conectar ao cardápio. Confira se o backend está rodando.')
     }
 
@@ -41,13 +54,16 @@ async function listarProdutos() {
 async function listarCategorias() {
     let resposta
     try {
-        resposta = await fetch(`${API_URL}/categories/`)
-    } catch {
-        throw new Error('Could not connect to categories. Check that the backend is running.')
+        resposta = await buscarComTimeout(`${API_URL}/categories/`)
+    } catch (erro) {
+        if (erro.name === 'AbortError') {
+            throw new Error('A API demorou para responder. Confira se o backend está rodando e tente novamente.')
+        }
+        throw new Error('Não foi possível conectar às categorias. Confira se o backend está rodando.')
     }
 
     if (!resposta.ok) {
-        throw new Error('Could not load categories. Please try again.')
+        throw new Error('Não foi possível carregar as categorias. Tente novamente.')
     }
 
     const dados = await resposta.json()

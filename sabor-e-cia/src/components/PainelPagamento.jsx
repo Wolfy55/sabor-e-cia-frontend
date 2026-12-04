@@ -15,7 +15,7 @@ const valoresIniciais = {
     telefone: '',
     entrega: 'mesa',
     mesa: '',
-    pagamento: 'pix',
+    pagamento: 'mercado_pago',
     troco: '',
     observacoes: '',
 }
@@ -36,7 +36,7 @@ function criarEsquema(total) {
             }, 'Informe o WhatsApp com DDD.'),
             entrega: z.enum(['mesa', 'balcao']),
             mesa: z.string().trim(),
-            pagamento: z.enum(['pix', 'credito', 'debito', 'dinheiro']),
+            pagamento: z.enum(['mercado_pago', 'dinheiro']),
             troco: z.string().trim(),
             observacoes: z.string().trim(),
         })
@@ -95,6 +95,10 @@ function PainelPagamento({ open, onClose, onVoltar }) {
 
         try {
             const resposta = await enviarPedido(pedido)
+            if (resposta?.checkout_url) {
+                window.location.assign(resposta.checkout_url)
+                return
+            }
             limpar()
             setNumeroPedido(resposta?.numero ?? null)
             setMensagemConfirmacao(resposta?.mensagem ?? 'Pedido registrado com sucesso.')
@@ -118,7 +122,7 @@ function PainelPagamento({ open, onClose, onVoltar }) {
         return (
             <Modal open={open} onClose={fechar} title='Pedido enviado'>
                 <p className={styles.confirmacao} role='status'>
-                    {numeroPedido ? `Pedido nº ${numeroPedido} registrado!` : 'Pedido registrado!'} Seu pedido foi salvo para demonstração.
+                    {numeroPedido ? `Pedido nº ${numeroPedido} registrado!` : 'Pedido registrado!'}
                     {mensagemConfirmacao && <span> {mensagemConfirmacao}</span>}
                 </p>
                 <Button onClick={fechar}>Voltar ao cardápio</Button>
@@ -173,15 +177,8 @@ function PainelPagamento({ open, onClose, onVoltar }) {
 
                 <fieldset className={styles.grupo}>
                     <legend>Forma de pagamento</legend>
-                    {/* TODO: confirmar com o cliente quais formas ele aceita */}
                     <label className={styles.opcao}>
-                        <input type='radio' value='pix' {...register('pagamento')} /> Pix
-                    </label>
-                    <label className={styles.opcao}>
-                        <input type='radio' value='credito' {...register('pagamento')} /> Cartão de crédito
-                    </label>
-                    <label className={styles.opcao}>
-                        <input type='radio' value='debito' {...register('pagamento')} /> Cartão de débito
+                        <input type='radio' value='mercado_pago' {...register('pagamento')} /> Pagar online pelo Mercado Pago
                     </label>
                     <label className={styles.opcao}>
                         <input type='radio' value='dinheiro' {...register('pagamento')} /> Dinheiro
@@ -189,7 +186,7 @@ function PainelPagamento({ open, onClose, onVoltar }) {
                 </fieldset>
 
                 <p className={styles.avisoPagamento} role='note'>
-                    Esta é uma demonstração: a forma escolhida será anotada no pedido, mas nenhum pagamento será processado pelo site.
+                    Ao escolher Mercado Pago, você será direcionado ao ambiente seguro deles para ver as formas disponíveis. Os dados do cartão não passam pelo nosso site.
                 </p>
 
                 {pagamento === 'dinheiro' && (

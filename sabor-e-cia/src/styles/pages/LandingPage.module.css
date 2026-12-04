@@ -1,0 +1,23 @@
+.retornoPagamento{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4);
+    padding: var(--space-4);
+    background: var(--surface-sunken);
+    color: var(--on-surface);
+    text-align: center;
+}
+
+.retornoPagamento button{
+    border: 0;
+    border-radius: var(--radius-sm);
+    padding: var(--space-2) var(--space-3);
+    background: var(--primary);
+    color: var(--on-primary);
+    cursor: pointer;
+}
+
+@media (max-width: 600px){
+    .retornoPagamento{ flex-direction: column; }
+}
