@@ -7,6 +7,7 @@ import { Button } from './Button'
 import { Input } from './Input'
 import { useCarrinho } from '../context/useCarrinho'
 import { formatarPreco } from '../utils/formatarPreco'
+import { MERCADO_PAGO_HABILITADO } from '../services/api'
 import { enviarPedido } from '../services/pedidoService'
 import styles from '../styles/components/PainelPagamento.module.css'
 
@@ -15,7 +16,7 @@ const valoresIniciais = {
     telefone: '',
     entrega: 'mesa',
     mesa: '',
-    pagamento: 'mercado_pago',
+    pagamento: MERCADO_PAGO_HABILITADO ? 'mercado_pago' : 'dinheiro',
     troco: '',
     observacoes: '',
 }
@@ -36,7 +37,7 @@ function criarEsquema(total) {
             }, 'Informe o WhatsApp com DDD.'),
             entrega: z.enum(['mesa', 'balcao']),
             mesa: z.string().trim(),
-            pagamento: z.enum(['mercado_pago', 'dinheiro']),
+            pagamento: z.enum(MERCADO_PAGO_HABILITADO ? ['mercado_pago', 'dinheiro'] : ['dinheiro']),
             troco: z.string().trim(),
             observacoes: z.string().trim(),
         })
@@ -177,17 +178,21 @@ function PainelPagamento({ open, onClose, onVoltar }) {
 
                 <fieldset className={styles.grupo}>
                     <legend>Forma de pagamento</legend>
-                    <label className={styles.opcao}>
-                        <input type='radio' value='mercado_pago' {...register('pagamento')} /> Pagar online pelo Mercado Pago
-                    </label>
+                    {MERCADO_PAGO_HABILITADO && (
+                        <label className={styles.opcao}>
+                            <input type='radio' value='mercado_pago' {...register('pagamento')} /> Pagar online pelo Mercado Pago
+                        </label>
+                    )}
                     <label className={styles.opcao}>
                         <input type='radio' value='dinheiro' {...register('pagamento')} /> Dinheiro
                     </label>
                 </fieldset>
 
-                <p className={styles.avisoPagamento} role='note'>
-                    Ao escolher Mercado Pago, você será direcionado ao ambiente seguro deles para ver as formas disponíveis. Os dados do cartão não passam pelo nosso site.
-                </p>
+                {MERCADO_PAGO_HABILITADO && pagamento === 'mercado_pago' && (
+                    <p className={styles.avisoPagamento} role='note'>
+                        Você será direcionado ao ambiente seguro do Mercado Pago. Os dados do cartão não passam pelo nosso site.
+                    </p>
+                )}
 
                 {pagamento === 'dinheiro' && (
                     <Input

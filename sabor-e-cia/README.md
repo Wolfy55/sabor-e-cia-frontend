@@ -14,7 +14,7 @@ Precisa do Node 20.19+ ou 22.12+.
 
 ## Backend (pedidos e tela da cozinha)
 A API FastAPI fica na pasta `../backend/`. Consulte o README da raiz do projeto para iniciar os dois serviços.
-No site, crie `.env` com `VITE_API_URL=http://localhost:8000` (veja `.env.example`) para enviar pedidos de verdade.
+No site, crie `.env` com `VITE_API_URL=http://127.0.0.1:8000` (veja `.env.example`) para conectar à API local. O pagamento online fica oculto por padrão; habilite `VITE_MERCADO_PAGO_HABILITADO=true` somente depois de configurar as credenciais e o webhook no backend.
 
 ## Onde editar o conteúdo (sem mexer em componentes)
 - `src/services/produtoService.js`   carrega o cardápio pela API. Produtos e preços são cadastrados no backend.
