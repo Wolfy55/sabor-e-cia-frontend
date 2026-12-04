@@ -1,19 +1,22 @@
-.card{
+
+.card {
     background: var(--surface-card);
     border-radius: var(--radius-lg);
     overflow: hidden;
     display: flex;
     flex-direction: column;
+    min-width: 0;
 }
 
 .foto,
-.fotoVazia{
+.fotoVazia {
     width: 100%;
     aspect-ratio: 4 / 3;
     object-fit: cover;
+    display: block;
 }
 
-.fotoVazia{
+.fotoVazia {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -22,29 +25,30 @@
     font-size: var(--text-sm);
 }
 
-.corpo{
+.corpo {
     display: flex;
     flex-direction: column;
     gap: var(--space-2);
     padding: var(--space-4) var(--space-5) var(--space-5);
     flex: 1;
+    min-width: 0;
 }
 
-.nome{
+.nome {
     margin: 0;
     font-size: var(--text-md);
     font-weight: var(--weight-semibold);
     color: var(--text-heading);
 }
 
-.descricao{
+.descricao {
     margin: 0;
     flex: 1;
     font-size: var(--text-sm);
     color: var(--text-muted);
 }
 
-.rodape{
+.rodape {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -52,7 +56,33 @@
     margin-top: var(--space-3);
 }
 
-.preco{
+.preco {
     font-weight: var(--weight-semibold);
     color: var(--text-heading);
+}
+
+@media (max-width: 600px) {
+    .foto,
+    .fotoVazia {
+        aspect-ratio: 16 / 9;
+        max-height: 180px;
+    }
+
+    .corpo {
+        padding: 12px;
+        gap: 8px;
+    }
+
+    .nome {
+        font-size: 15px;
+    }
+
+    .descricao {
+        font-size: 13px;
+    }
+
+    .rodape {
+        margin-top: 8px;
+        gap: 8px;
+    }
 }
