@@ -73,10 +73,35 @@ async function deleteProduct(token, productId) {
     return readResponse(response)
 }
 
+async function saveCategory(token, category, categoryId = null) {
+    const response = await fetch(
+        categoryId ? `${API_URL}/categories/${categoryId}` : `${API_URL}/categories/`,
+        {
+            method: categoryId ? 'PATCH' : 'POST',
+            headers: {
+                Authorization: `Bearer ${token}`,
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(category),
+        },
+    )
+    return readResponse(response)
+}
+
+async function deleteCategory(token, categoryId) {
+    const response = await fetch(`${API_URL}/categories/${categoryId}`, {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${token}` },
+    })
+    return readResponse(response)
+}
+
 export {
     deleteProduct,
+    deleteCategory,
     getAdminCatalog,
     getOwnerProfile,
     loginOwner,
     saveProduct,
+    saveCategory,
 }

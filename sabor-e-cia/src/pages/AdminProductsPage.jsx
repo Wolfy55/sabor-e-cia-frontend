@@ -3,8 +3,10 @@ import { Link } from 'react-router-dom'
 import { Button } from '../components/Button'
 import { useOwnerAuth } from '../context/OwnerAuthContext'
 import {
+    deleteCategory,
     deleteProduct,
     getAdminCatalog,
+    saveCategory,
     saveProduct,
 } from '../services/adminService'
 import { formatarPreco } from '../utils/formatarPreco'
@@ -20,14 +22,19 @@ const EMPTY_PRODUCT = {
     category_id: '',
 }
 
+const EMPTY_CATEGORY = { name: '', description: '' }
+
 function AdminProductsPage() {
     const { token, owner, logout } = useOwnerAuth()
     const [products, setProducts] = useState([])
     const [categories, setCategories] = useState([])
     const [form, setForm] = useState(EMPTY_PRODUCT)
+    const [categoryForm, setCategoryForm] = useState(EMPTY_CATEGORY)
+    const [editingCategoryId, setEditingCategoryId] = useState(null)
     const [editingId, setEditingId] = useState(null)
     const [loading, setLoading] = useState(true)
     const [saving, setSaving] = useState(false)
+    const [savingCategory, setSavingCategory] = useState(false)
     const [error, setError] = useState('')
     const [message, setMessage] = useState('')
 
@@ -116,6 +123,44 @@ function AdminProductsPage() {
         }
     }
 
+    async function handleCategorySubmit(event) {
+        event.preventDefault()
+        setSavingCategory(true)
+        setError('')
+        setMessage('')
+        try {
+            await saveCategory(token, {
+                name: categoryForm.name.trim(),
+                description: categoryForm.description.trim() || null,
+            }, editingCategoryId)
+            setMessage(editingCategoryId ? 'Categoria atualizada.' : 'Categoria adicionada.')
+            setCategoryForm(EMPTY_CATEGORY)
+            setEditingCategoryId(null)
+            await loadCatalog()
+        } catch (categoryError) {
+            setError(categoryError.message || 'Não foi possível salvar a categoria.')
+        } finally {
+            setSavingCategory(false)
+        }
+    }
+
+    async function handleDeleteCategory(category) {
+        if (!window.confirm(`Remover a categoria “${category.name}”?`)) return
+        setError('')
+        setMessage('')
+        try {
+            await deleteCategory(token, category.id)
+            setMessage('Categoria removida.')
+            if (editingCategoryId === category.id) {
+                setCategoryForm(EMPTY_CATEGORY)
+                setEditingCategoryId(null)
+            }
+            await loadCatalog()
+        } catch (categoryError) {
+            setError(categoryError.message || 'Não foi possível remover a categoria.')
+        }
+    }
+
     function handleLogout() {
         logout()
     }
@@ -188,6 +233,55 @@ function AdminProductsPage() {
                         <p className={`${styles.notice} ${styles.error}`} role='alert'>Cadastre uma categoria antes de adicionar produtos.</p>
                     )}
                 </form>
+            </section>
+
+            <section className={styles.editor} aria-labelledby='categories-title'>
+                <h2 id='categories-title' className={styles.sectionTitle}>Categorias</h2>
+                <p className={styles.categoryHelp}>As categorias salvas aparecem automaticamente no cardápio público.</p>
+                <form className={styles.form} onSubmit={handleCategorySubmit}>
+                    <label className={styles.field}>
+                        <span>Nome da categoria</span>
+                        <input
+                            value={categoryForm.name}
+                            onChange={(event) => setCategoryForm((current) => ({ ...current, name: event.target.value }))}
+                            required
+                            maxLength={100}
+                        />
+                    </label>
+                    <label className={styles.field}>
+                        <span>Descrição (opcional)</span>
+                        <input
+                            value={categoryForm.description}
+                            onChange={(event) => setCategoryForm((current) => ({ ...current, description: event.target.value }))}
+                            maxLength={255}
+                        />
+                    </label>
+                    <div className={`${styles.formActions} ${styles.fullWidth}`}>
+                        <Button type='submit' disabled={savingCategory}>
+                            {savingCategory ? 'Salvando...' : editingCategoryId ? 'Salvar categoria' : 'Adicionar categoria'}
+                        </Button>
+                        {editingCategoryId && (
+                            <Button type='button' variant='ghost' onClick={() => { setCategoryForm(EMPTY_CATEGORY); setEditingCategoryId(null) }}>
+                                Cancelar edição
+                            </Button>
+                        )}
+                    </div>
+                </form>
+                {categories.length > 0 && (
+                    <ul className={styles.categoryList}>
+                        {categories.map((category) => (
+                            <li key={category.id} className={styles.categoryItem}>
+                                <span>{category.name}</span>
+                                <div className={styles.rowActions}>
+                                    <Button size='sm' variant='secondary' onClick={() => { setCategoryForm({ name: category.name, description: category.description ?? '' }); setEditingCategoryId(category.id); setMessage(''); setError('') }}>Editar</Button>
+                                    <Button size='sm' variant='danger' onClick={() => handleDeleteCategory(category)}>Remover</Button>
+                                </div>
+                            </li>
+                        ))}
+                    </ul>
+                )}
+                {error && <p className={`${styles.notice} ${styles.error}`} role='alert'>{error}</p>}
+                {message && <p className={`${styles.notice} ${styles.success}`} role='status'>{message}</p>}
             </section>
 
             <section className={styles.catalog} aria-labelledby='catalog-title'>
