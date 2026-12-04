@@ -1,19 +1,38 @@
-.barra{
+
+.barra {
     position: fixed;
     left: 0;
     right: 0;
     bottom: 0;
     z-index: 10;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-3);
+
     padding: var(--space-3) var(--space-5);
+    padding-bottom: calc(var(--space-3) + env(safe-area-inset-bottom));
+
     background: var(--surface);
     border-top: 1px solid var(--border-subtle);
+    box-sizing: border-box;
+    width: 100%;
 }
 
-.resumo{
+.resumo {
     font-weight: var(--weight-medium);
     color: var(--text-heading);
+}
+
+@media (max-width: 360px) {
+    .barra {
+        padding-left: 12px;
+        padding-right: 12px;
+        gap: 8px;
+    }
+
+    .resumo {
+        font-size: 13px;
+    }
 }
