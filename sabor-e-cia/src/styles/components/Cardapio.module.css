@@ -1,23 +1,25 @@
-.cardapio{
+
+.cardapio {
+    width: 100%;
     max-width: var(--container-max);
     margin: 0 auto;
-    padding: var(--space-12) var(--space-5) var(--space-20); /* espaço extra no fim para a barra do pedido não cobrir os cards */
+    padding: var(--space-12) var(--space-5) var(--space-20);
+    box-sizing: border-box;
 }
 
-.titulo{
+.titulo {
     margin: 0 0 var(--space-2);
     font-size: var(--text-xl);
     font-weight: var(--weight-semibold);
     color: var(--text-heading);
 }
 
-.texto{
+.texto {
     margin: 0 0 var(--space-6);
     color: var(--text-muted);
 }
 
-/* Abas de categoria: grudam no topo e rolam para o lado no celular */
-.abas{
+.abas {
     position: sticky;
     top: 0;
     z-index: 5;
@@ -25,16 +27,21 @@
     padding: var(--space-3) 0;
 }
 
-.abasLista{
+.abasLista {
     display: flex;
     gap: var(--space-3);
     list-style: none;
     margin: 0;
     padding: 0 0 var(--space-1);
     overflow-x: auto;
+    scrollbar-width: none;
 }
 
-.aba{
+.abasLista::-webkit-scrollbar {
+    display: none;
+}
+
+.aba {
     font: inherit;
     cursor: pointer;
     white-space: nowrap;
@@ -43,27 +50,50 @@
     border: 1px solid var(--outline);
     background: transparent;
     color: var(--on-surface);
+    flex-shrink: 0;
 }
 
-.aba:hover{ background: var(--border-subtle); }
+.aba:hover {
+    background: var(--border-subtle);
+}
 
 .abaAtiva,
-.abaAtiva:hover{
+.abaAtiva:hover {
     background: var(--primary);
     color: var(--on-primary);
 }
 
-.grade{
+.grade {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-5);
-    grid-template-columns: 1fr;
     padding-top: var(--space-4);
 }
 
-@media (min-width: 640px){
-    .grade{ grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 639px) {
+    .cardapio {
+        padding: 32px 16px 120px;
+    }
+
+    .texto {
+        margin-bottom: 16px;
+    }
+
+    .grade {
+        gap: 16px;
+        padding-top: 12px;
+    }
 }
 
-@media (min-width: 960px){
-    .grade{ grid-template-columns: repeat(3, 1fr); gap: var(--space-6); }
+@media (min-width: 640px) {
+    .grade {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 960px) {
+    .grade {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--space-6);
+    }
 }
