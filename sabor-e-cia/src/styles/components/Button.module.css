@@ -60,6 +60,22 @@
     transform: translateY(2px);
 }
 
+.danger{
+    background: var(--danger);
+    color: var(--on-danger);
+    box-shadow: var(--shadow-md);
+}
+
+.danger:hover:not(:disabled){
+    background: #f2b1a5;
+    color: var(--on-danger);
+}
+
+.danger:active:not(:disabled){
+    box-shadow: var(--shadow-pressed);
+    transform: translateY(2px);
+}
+
 .ghost{
     background: transparent;
     color: var(--on-surface);

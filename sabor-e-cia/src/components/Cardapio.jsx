@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { categorias, listarProdutos } from '../services/produtoService'
+import { listarCategorias, listarProdutos } from '../services/produtoService'
 import { CardProduto } from './CardProduto'
 import { useCarrinho } from '../context/useCarrinho'
 import styles from '../styles/components/Cardapio.module.css'
@@ -7,6 +7,7 @@ import styles from '../styles/components/Cardapio.module.css'
 function Cardapio() {
     const { adicionar } = useCarrinho()
     const [categoriaAtiva, setCategoriaAtiva] = useState('todos')
+    const [categorias, setCategorias] = useState([{ id: 'todos', nome: 'Todos' }])
     const [produtos, setProdutos] = useState([])
     const [carregando, setCarregando] = useState(true)
     const [erro, setErro] = useState('')
@@ -15,8 +16,12 @@ function Cardapio() {
         setCarregando(true)
         setErro('')
         try {
-            const dados = await listarProdutos()
-            setProdutos(dados)
+            const [dadosProdutos, dadosCategorias] = await Promise.all([
+                listarProdutos(),
+                listarCategorias(),
+            ])
+            setProdutos(dadosProdutos)
+            setCategorias([{ id: 'todos', nome: 'Todos' }, ...dadosCategorias])
         } catch (error) {
             setErro(error.message || 'Não foi possível carregar o cardápio.')
         } finally {

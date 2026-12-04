@@ -23,21 +23,23 @@ function SobrePage() {
                 </p>
 
                 <div className={styles.grade}>
-                    <figure className={`${styles.midia} ${styles.midiaVideo}`}>
-                        {video.src ? (
-                            <video controls preload='none' poster={video.poster ?? undefined}>
-                                <source src={video.src} type='video/mp4' />
-                                Seu navegador não consegue reproduzir este vídeo.
-                            </video>
-                        ) : (
-                            <div className={styles.vazia}>
-                                <span className={styles.play} aria-hidden='true' />
-                                <span>{video.legenda}</span>
-                            </div>
-                        )}
-                    </figure>
+                    {video.visivel && (
+                        <figure className={`${styles.midia} ${styles.midiaVideo}`}>
+                            {video.src ? (
+                                <video controls preload='none' poster={video.poster ?? undefined}>
+                                    <source src={video.src} type='video/mp4' />
+                                    Seu navegador não consegue reproduzir este vídeo.
+                                </video>
+                            ) : (
+                                <div className={styles.vazia}>
+                                    <span className={styles.play} aria-hidden='true' />
+                                    <span>{video.legenda}</span>
+                                </div>
+                            )}
+                        </figure>
+                    )}
 
-                    {fotos.map((foto) => (
+                    {fotos.filter((foto) => foto.visivel !== false).map((foto) => (
                         <figure key={foto.id} className={styles.midia}>
                             {foto.src ? (
                                 <img src={foto.src} alt={foto.alt} loading='lazy' />

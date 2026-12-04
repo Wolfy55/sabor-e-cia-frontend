@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { contato } from '../data/contato'
 import styles from '../styles/components/Rodape.module.css'
 
 function Rodape() {
@@ -10,6 +11,7 @@ function Rodape() {
                 <Link to='/cardapio' className={styles.link}>Cardápio</Link>
                 <Link to='/sobre' className={styles.link}>Sobre nós</Link>
                 <Link to='/#contato' className={styles.link}>Contato</Link>
+                <a href={contato.instagram} className={styles.link} target='_blank' rel='noopener noreferrer'>Instagram</a>
             </nav>
             <p className={styles.texto}>Cafeteria e panificação em Pouso Alegre, MG</p>
         </footer>

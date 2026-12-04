@@ -188,6 +188,10 @@ function PainelPagamento({ open, onClose, onVoltar }) {
                     </label>
                 </fieldset>
 
+                <p className={styles.avisoPagamento} role='note'>
+                    Esta é uma demonstração: a forma escolhida será anotada no pedido, mas nenhum pagamento será processado pelo site.
+                </p>
+
                 {pagamento === 'dinheiro' && (
                     <Input
                         id='troco'

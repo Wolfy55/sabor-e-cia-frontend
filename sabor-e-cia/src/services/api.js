@@ -1,10 +1,5 @@
-import axios from "axios"
+const API_URL = String(import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000')
+    .trim()
+    .replace(/\/$/, '')
 
-const api = axios.create({
-    baseURL: "http://localhost:8000",
-    headers: {
-        "Content-type": "application/json",
-    },
-});
-
-export default api
+export { API_URL }

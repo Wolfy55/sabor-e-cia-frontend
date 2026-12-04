@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import styles from '../styles/components/LandingHero.module.css'
 import ButtonStyles from '../styles/components/Button.module.css'
-// TODO: quando tiver a foto real, importar aqui: import fotoHero from '../assets/hero.jpg'
 
 // TODO: se preferir, mover estes textos para um arquivo em src/data/
 const destaques = [
@@ -40,8 +39,10 @@ function LandingHero() {
             </div>
 
             <figure className={styles.foto}>
-                {/* TODO: trocar o bloco abaixo por <img src={fotoHero} alt='Bolo de pistache na mesa da cafeteria' /> */}
-                <div className={styles.fotoVazia}>Foto do bolo ou do salão</div>
+                <img
+                    src='/ambiente/fachada.jpg'
+                    alt='Fachada da Sabor e Cia em Pouso Alegre.'
+                />
                 <figcaption className={styles.etiqueta}>
                     <strong>Pouso Alegre</strong>
                     <span>Sul de Minas</span>

@@ -1,20 +1,18 @@
-const API_URL = (import.meta.env.VITE_API_URL ?? 'http://localhost:8000').replace(/\/$/, '')
+import { API_URL } from './api'
 
-const categorias = [
-    { id: 'todos', nome: 'Todos' },
-    { id: 'cafes', nome: 'Cafés' },
-    { id: 'bolos', nome: 'Bolos' },
-    { id: 'paes', nome: 'Pães' },
-    { id: 'tortas', nome: 'Tortas e sobremesas' },
-    { id: 'salgados', nome: 'Salgados' },
-]
+function normalizarNome(nome) {
+    return String(nome ?? '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .trim()
+        .toLocaleLowerCase('pt-BR')
+}
 
-const slugsCategoria = {
-    'cafés': 'cafes',
-    'bolos': 'bolos',
-    'pães': 'paes',
-    'tortas e sobremesas': 'tortas',
-    'salgados': 'salgados',
+function obterFotoPadraoProduto(nome) {
+    const nomeNormalizado = normalizarNome(nome)
+    if (nomeNormalizado.includes('cappuccino')) return '/produtos/cappuccino.jpg'
+    if (nomeNormalizado.includes('torta de limao')) return '/produtos/torta-limao.jpg'
+    return null
 }
 
 async function listarProdutos() {
@@ -35,9 +33,28 @@ async function listarProdutos() {
         nome: produto.name,
         descricao: produto.description ?? '',
         preco: Number(produto.price),
-        categoria: slugsCategoria[String(produto.category_name ?? '').toLocaleLowerCase('pt-BR')] ?? 'todos',
-        foto: produto.image ?? null,
+        categoria: String(produto.category_id),
+        foto: produto.image || obterFotoPadraoProduto(produto.name),
     }))
 }
 
-export { categorias, listarProdutos }
+async function listarCategorias() {
+    let resposta
+    try {
+        resposta = await fetch(`${API_URL}/categories/`)
+    } catch {
+        throw new Error('Could not connect to categories. Check that the backend is running.')
+    }
+
+    if (!resposta.ok) {
+        throw new Error('Could not load categories. Please try again.')
+    }
+
+    const dados = await resposta.json()
+    return dados.map((categoria) => ({
+        id: String(categoria.id),
+        nome: categoria.name,
+    }))
+}
+
+export { listarCategorias, listarProdutos, obterFotoPadraoProduto }

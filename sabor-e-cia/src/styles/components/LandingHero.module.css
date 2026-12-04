@@ -57,6 +57,10 @@
     border-radius: var(--radius-lg);
 }
 
+.foto img{
+    object-position: 70% center;
+}
+
 .fotoVazia{
     display: flex;
     align-items: center;
